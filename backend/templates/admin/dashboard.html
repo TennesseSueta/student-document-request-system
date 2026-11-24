@@ -1,0 +1,106 @@
+
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<h1>Document Request Dashboard</h1>
+
+<p>Overview of student document requests.</p>
+
+<div id="content-main">
+
+    <div class="module">
+        <table style="width: 100%;">
+            <caption>Request Summary</caption>
+            <tbody>
+                <tr>
+                    <th>Total Requests</th>
+                    <td><strong>{{ statistics.total }}</strong></td>
+                </tr>
+                <tr>
+                    <th>Submitted</th>
+                    <td>{{ statistics.submitted }}</td>
+                </tr>
+                <tr>
+                    <th>Under Verification</th>
+                    <td>{{ statistics.under_verification }}</td>
+                </tr>
+                <tr>
+                    <th>For Processing</th>
+                    <td>{{ statistics.for_processing }}</td>
+                </tr>
+                <tr>
+                    <th>Ready for Release</th>
+                    <td>{{ statistics.ready_for_release }}</td>
+                </tr>
+                <tr>
+                    <th>Released</th>
+                    <td>{{ statistics.released }}</td>
+                </tr>
+                <tr>
+                    <th>Rejected</th>
+                    <td>{{ statistics.rejected }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="module" style="margin-top: 20px;">
+        <h2>Recent Document Requests</h2>
+
+        <table style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Request Number</th>
+                    <th>Student</th>
+                    <th>Document</th>
+                    <th>Status</th>
+                    <th>Date Requested</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_requests %}
+                <tr>
+                   <td>
+    <a href="{% url 'admin:documents_documentrequest_change' item.pk %}">
+        {{ item.request_number }}
+    </a>
+</td>
+                    <td>{{ item.student }}</td>
+                    <td>{{ item.document_name }}</td>
+                    <td>{{ item.status }}</td>
+                    <td>{{ item.date_requested|date:"M d, Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No requests available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="module" style="margin-top: 20px; padding: 15px;">
+        <h2>Quick Links</h2>
+        <ul>
+            <li>
+                <a href="/admin/documents/documentrequest/">
+                    Manage Document Requests
+                </a>
+            </li>
+            <li>
+                <a href="/admin/documents/documentrequesthistory/">
+                    View Request Histories
+                </a>
+            </li>
+            <li>
+                <a href="/admin/documents/documentrequestassignmenthistory/">
+                    View Assignment Histories
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+{% endblock %}
