@@ -71,3 +71,5 @@ backend/backup_data.json
 # Backend test files
 backend/invalid_test.txt
 backend/large_test.jpg
+# Django collected static files
+backend/staticfiles/
